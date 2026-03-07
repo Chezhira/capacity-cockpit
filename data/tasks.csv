@@ -1,0 +1,19 @@
+task_id,task_name,category,team,owner_id,week_start,estimated_hours,priority,status
+TASK001,Close timetable coordination,Month-End,Finance Leadership,FIN001,2026-03-02,10,High,Open
+TASK002,Management accounts review,Reporting,Finance Leadership,FIN001,2026-03-02,18,High,Open
+TASK003,Bank reconciliation - main accounts,Reconciliation,General Finance,FIN002,2026-03-02,22,High,Open
+TASK004,Intercompany reconciliation,Reconciliation,General Finance,FIN003,2026-03-02,24,High,Open
+TASK005,Cash forecast update,Treasury,Treasury,FIN004,2026-03-02,16,Medium,Open
+TASK006,VAT return preparation,Tax,Tax and Compliance,FIN005,2026-03-02,26,High,Open
+TASK007,AP payment run,Payments,Shared Services,FIN006,2026-03-02,28,High,Open
+TASK008,Customer collections follow-up,AR,Shared Services,FIN007,2026-03-02,20,Medium,Open
+TASK009,Audit support pack,Audit,General Finance,FIN002,2026-03-02,20,High,Open
+TASK010,Payroll review,Payroll,General Finance,,2026-03-02,12,High,Open
+TASK011,Board pack drafting,Reporting,Finance Leadership,FIN001,2026-03-09,20,High,Open
+TASK012,Inventory controls review,Controls,General Finance,FIN003,2026-03-09,30,High,Open
+TASK013,Daily cash positioning,Treasury,Treasury,FIN004,2026-03-09,18,Medium,Open
+TASK014,Withholding tax checks,Tax,Tax and Compliance,FIN005,2026-03-09,14,Medium,Open
+TASK015,Vendor statement reconciliations,AP,Shared Services,FIN006,2026-03-09,22,Medium,Open
+TASK016,Receivables aging review,AR,Shared Services,FIN007,2026-03-09,16,Medium,Open
+TASK017,Policy update draft,Controls,Finance Leadership,,2026-03-09,8,Low,Open
+TASK018,Odoo master data cleanup,Systems,General Finance,FIN002,2026-03-09,12,Medium,Open
