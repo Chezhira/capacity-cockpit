@@ -40,6 +40,10 @@ def build_member_capacity_view(team_df: pd.DataFrame, task_df: pd.DataFrame) -> 
     result.loc[result["utilization_pct"] >= 85, "capacity_flag"] = "Near Capacity"
     result.loc[result["utilization_pct"] > 100, "capacity_flag"] = "Overloaded"
 
+    unavailable = result["weekly_capacity_hours"] <= 0
+    result.loc[unavailable, "utilization_pct"] = float("nan")
+    result.loc[unavailable, "capacity_flag"] = "Unavailable"
+    result.loc[unavailable & (result["assigned_hours"] > 0), "capacity_flag"] = "Overloaded"
     return result.sort_values(["week_start", "team", "member_name"]).reset_index(drop=True)
 
 
@@ -57,6 +61,10 @@ def build_team_capacity_view(member_capacity_df: pd.DataFrame) -> pd.DataFrame:
     grouped["capacity_flag"] = "OK"
     grouped.loc[grouped["utilization_pct"] >= 85, "capacity_flag"] = "Near Capacity"
     grouped.loc[grouped["utilization_pct"] > 100, "capacity_flag"] = "Overloaded"
+    unavailable = grouped["weekly_capacity_hours"] <= 0
+    grouped.loc[unavailable, "utilization_pct"] = float("nan")
+    grouped.loc[unavailable, "capacity_flag"] = "Unavailable"
+    grouped.loc[unavailable & (grouped["assigned_hours"] > 0), "capacity_flag"] = "Overloaded"
     return grouped.sort_values(["week_start", "team"]).reset_index(drop=True)
 
 
@@ -134,7 +142,7 @@ def summarize_kpis(member_capacity_df: pd.DataFrame) -> dict[str, float]:
     total_capacity = float(member_capacity_df["weekly_capacity_hours"].sum())
     total_assigned = float(member_capacity_df["assigned_hours"].sum())
     total_available = float(member_capacity_df["available_hours"].sum())
-    utilization_pct = (total_assigned / total_capacity * 100) if total_capacity else 0.0
+    utilization_pct = (total_assigned / total_capacity * 100) if total_capacity > 0 else float("nan")
 
     overloaded_people = int((member_capacity_df["capacity_flag"] == "Overloaded").sum())
     near_capacity_people = int((member_capacity_df["capacity_flag"] == "Near Capacity").sum())
